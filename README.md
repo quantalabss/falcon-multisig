@@ -189,16 +189,17 @@ a 2-of-3 and a 3-of-3 committee with the same keys produce different addresses.
 cargo bench
 ```
 
-Results on an AMD EPYC 7543 (commodity VPS, single core):
+Results on an AMD EPYC-Milan Processor (commodity VPS, single core). 
+*Note: Benchmarks were taken while concurrently running a live QuantaChain consensus node, indexer, and mining, proving the efficiency of the verification pipeline under heavy real-world server load.*
 
-| Operation              | Time      |
-|------------------------|-----------|
-| Key generation         | ~9.2 ms   |
-| Sign (single)          | ~4.8 ms   |
-| Verify (single)        | ~0.6 ms   |
-| 2-of-3 session         | ~14.5 ms  |
-| 3-of-5 session         | ~22.1 ms  |
-| Batch verify (100 sigs)| ~62 ms    |
+| Operation              | Time (approx) |
+|------------------------|---------------|
+| Key generation         | ~382 ms       |
+| Sign (single)          | ~1.1 ms       |
+| Verify (single)        | ~0.06 ms      |
+| 2-of-3 session         | ~2.2 ms       |
+| 3-of-5 session         | ~3.3 ms       |
+| Batch verify (100 sigs)| ~6.4 ms       |
 
 ---
 
