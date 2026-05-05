@@ -1,0 +1,70 @@
+[package]
+name = "falcon-multisig"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+authors = ["QuantaLabs <contact@quantalabs.cc>"]
+description = "Production-grade post-quantum threshold multisignature library using Falcon-512 (NIST FIPS 206 / FN-DSA)"
+repository = "https://github.com/quantachain/falcon-multisig"
+homepage = "https://github.com/quantachain/falcon-multisig"
+documentation = "https://docs.rs/falcon-multisig"
+license = "MIT OR Apache-2.0"
+keywords = ["post-quantum", "cryptography", "multisig", "threshold", "falcon"]
+categories = ["cryptography", "no-std"]
+readme = "README.md"
+exclude = [".github", "fuzz", "*.sh"]
+
+[features]
+default = ["std", "serde"]
+std = []
+serde = ["dep:serde", "dep:serde_json"]
+
+[dependencies]
+# Falcon-512: pure Rust, no C FFI, WASM-compatible (FN-DSA / NIST FIPS 206)
+falcon-rust = "0.1"
+
+# SHA3-256 for domain-separated hashing and address derivation
+sha3 = { version = "0.10", default-features = false }
+
+# Constant-time comparison — prevents timing attacks on key/signature equality checks
+subtle = { version = "2.5", default-features = false }
+
+# Secure zeroing of secret key material on drop
+zeroize = { version = "1.7", features = ["derive"] }
+
+# Cryptographically secure random number generation
+rand = { version = "0.8", default-features = false, features = ["getrandom"] }
+
+# Hex encoding for addresses and canonical output
+hex = { version = "0.4", default-features = false }
+
+# Structured error types
+thiserror = "1.0"
+
+# Serialization (optional, enabled by "serde" feature)
+serde = { version = "1.0", features = ["derive"], optional = true }
+serde_json = { version = "1.0", optional = true }
+
+[dev-dependencies]
+rand = { version = "0.8", features = ["std", "std_rng"] }
+serde_json = "1.0"
+hex = { version = "0.4", features = ["std"] }
+criterion = { version = "0.5", features = ["html_reports"] }
+
+[[bench]]
+name = "threshold"
+harness = false
+
+[[bench]]
+name = "verification"
+harness = false
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+
+[profile.bench]
+opt-level = 3
+lto = true
+codegen-units = 1
