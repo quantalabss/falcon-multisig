@@ -1,19 +1,19 @@
 # falcon-multisig
 
-Production-grade post-quantum threshold multisignature library using Falcon-512
-(NIST FIPS 206 / FN-DSA).
+Post-quantum threshold multisignature library in Rust using Falcon-512
+(NIST FN-DSA / pending FIPS 206).
 
 [![Crates.io](https://img.shields.io/crates/v/falcon-multisig)](https://crates.io/crates/falcon-multisig)
 [![Docs.rs](https://docs.rs/falcon-multisig/badge.svg)](https://docs.rs/falcon-multisig)
 [![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)](LICENSE-MIT)
-[![CI](https://github.com/quantachain/falcon-multisig/actions/workflows/ci.yml/badge.svg)](https://github.com/quantachain/falcon-multisig/actions)
+[![CI](https://github.com/quantalabss/falcon-multisig/actions/workflows/ci.yml/badge.svg)](https://github.com/quantalabss/falcon-multisig/actions)
 
 ---
 
 ## What This Library Is
 
 `falcon-multisig` provides M-of-N threshold signature schemes built entirely on
-Falcon-512, the lattice-based signature algorithm standardised by NIST. It is
+Falcon-512, the lattice-based signature algorithm standardized by NIST (pending FIPS 206 / FN-DSA). It is
 extracted from and validated against [QuantaChain](https://github.com/quantachain/quanta) —
 a production post-quantum blockchain that has run Falcon-512 at the consensus
 layer across a live testnet.
